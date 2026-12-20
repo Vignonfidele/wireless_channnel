@@ -61,6 +61,11 @@ def register(kind: str, name: str, *, version: str = "1") -> Callable[[type[T]],
     return deco
 
 
+def unregister(kind: str, name: str) -> None:
+    """Remove a plugin (used by the GUI so a script can redefine its own plugins)."""
+    _REGISTRY[kind].pop(name, None)
+
+
 def _ensure_loaded() -> None:
     global _LOADED
     if _LOADED:

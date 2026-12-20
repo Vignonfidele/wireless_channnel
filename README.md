@@ -33,6 +33,19 @@ linkeval run scenarios/reference/nakagami_m_sweep.yaml --out results/nakagami
 pytest
 ```
 
+## Graphical interface
+
+```bash
+pip install -e ".[gui]"
+linkeval gui                     # opens http://localhost:8501 in your browser
+```
+
+Four tabs: **Scenario** (forms built from the plugin registry, with sweep table),
+**YAML** (the same scenario as text, kept in sync), **Run** (all engines, BER/capacity
+plot, cross-validation report, table, CSV/zip download) and **Script** (a Python editor
+with `cfg`, `rs`, `run`, `registry`, `register`, `np`, `plt` preloaded; plugins defined
+there appear in the forms immediately). See `docs/gui.md`.
+
 See `docs/` (MkDocs Material: `pip install -e ".[docs]" && mkdocs serve`) for the theory
 behind each module, the scenario format and the cross-validation rules.
 
