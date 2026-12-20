@@ -1,4 +1,4 @@
-"""Command-line interface: ``linkeval run|validate|list-plugins|schema``."""
+"""Command-line interface: ``linkeval run|validate|list-plugins|schema|gui``."""
 
 from __future__ import annotations
 
@@ -50,6 +50,30 @@ def list_plugins() -> None:
     for info in registry.all_plugins():
         refs = "; ".join(info.references)
         typer.echo(f"{info.kind:<11} {info.name:<18} v{info.version}  {refs}")
+
+
+@app.command()
+def gui(
+    port: Annotated[int, typer.Option(help="port of the local web server")] = 8501,
+    no_browser: Annotated[
+        bool, typer.Option("--no-browser", help="do not open a browser tab")
+    ] = False,
+) -> None:
+    """Open the graphical interface (needs the ``gui`` extra: pip install "linkeval[gui]")."""
+    import subprocess
+    import sys
+    from importlib.util import find_spec
+
+    if find_spec("streamlit") is None:
+        typer.echo('The GUI needs Streamlit: pip install "linkeval[gui]"', err=True)
+        raise typer.Exit(code=1)
+    app_path = Path(__file__).with_name("gui") / "app.py"
+    cmd = [sys.executable, "-m", "streamlit", "run", str(app_path), "--server.port", str(port)]
+    cmd += ["--server.address", "localhost", "--browser.gatherUsageStats", "false"]
+    cmd += ["--client.toolbarMode", "minimal"]
+    if no_browser:
+        cmd += ["--server.headless", "true"]
+    raise typer.Exit(code=subprocess.call(cmd))
 
 
 @app.command()

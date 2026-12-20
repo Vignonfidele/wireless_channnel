@@ -28,6 +28,7 @@ dependencies = [
 [project.optional-dependencies]
 gpu = ["cupy-cuda12x>=13"]
 jax = ["jax>=0.4"]
+gui = ["streamlit>=1.50", "streamlit-ace>=0.1.1"]
 dev = ["pytest>=8", "pytest-cov", "hypothesis>=6", "mypy>=1.10", "ruff>=0.5", "types-PyYAML"]
 docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.25", "mkdocs-bibtex>=2.16"]
 

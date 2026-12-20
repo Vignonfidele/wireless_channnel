@@ -27,6 +27,7 @@ nav:
   - Home: index.md
   - Getting started: getting-started.md
   - Scenario files: configuration.md
+  - Graphical interface: gui.md
   - Architecture: architecture.md
   - Theory:
       - Fading models: theory/fading.md

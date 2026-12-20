@@ -9,3 +9,6 @@ types-PyYAML
 mkdocs-material>=9.5
 mkdocstrings[python]>=0.25
 mkdocs-bibtex>=2.16
+# GUI (optional): pip install -e ".[gui]"
+streamlit>=1.50
+streamlit-ace>=0.1.1
