@@ -265,7 +265,7 @@ class Outage(Metric):
 
 @register("metric", "ergodic_capacity")
 class ErgodicCapacity(Metric):
-    """C = E[log2(1 + gamma)] [bit/s/Hz], CSI at the receiver only   [Go05] Ch. 4."""
+    """C = E[log2(1 + gamma)] in bit/s/Hz, CSI at the receiver only ([Go05] Ch. 4)."""
 
     kind: ClassVar[str] = "rate"
     references: ClassVar[tuple[str, ...]] = ("[Go05] Ch. 4", "[AG99]", "[LTV05]")
@@ -301,7 +301,7 @@ class ErgodicCapacity(Metric):
         return MCKernel("mean", func=lambda gm: np.log2(1.0 + gm))
 
     def asymptotic(self, ctx: Ctx) -> Result:
-        """C ~ log2(gbar) + E[log2 X]: slope 1 bit per 3 dB, power offset -E[log2 X] [LTV05]."""
+        """C ~ log2(gbar) + E[log2 X]: slope 1 bit per 3 dB, offset -E[log2 X] (see [LTV05])."""
         ml = ctx.fading.mean_log()
         val = np.log2(ctx.gbar) + ml / np.log(2.0)
         return Result(
