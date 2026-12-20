@@ -1,0 +1,13 @@
+# Classic check: BPSK in AWGN-conditioned Rayleigh fading, Pb = (1 - sqrt(g/(1+g)))/2.
+meta:
+  name: bpsk_rayleigh
+  extends: base.yaml
+  description: BPSK over Rayleigh fading, all four engines
+metrics:
+  - {name: ber}
+  - {name: outage, threshold_db: 0}
+  - {name: ergodic_capacity}
+  - {name: outage_capacity, epsilon: 0.01}
+sweep:
+  axes:
+    link.snr_db: {linspace: [0, 40, 9]}

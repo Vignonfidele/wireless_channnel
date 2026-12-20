@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+.linkeval_cache/
+results/
+site/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+dist/
+build/

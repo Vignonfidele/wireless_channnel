@@ -1,0 +1,16 @@
+# Square M-QAM in AWGN (no fading): SER exact, BER Gray approximation for M >= 16.
+meta:
+  name: qam_awgn
+  extends: base.yaml
+channel:
+  fading: {model: awgn}
+transceiver:
+  modulation: {model: mqam, M: 16}
+metrics:
+  - {name: ser}
+  - {name: ber}
+engines:
+  asymptotic: {enabled: false}
+sweep:
+  axes:
+    link.snr_db: {linspace: [0, 16, 9]}

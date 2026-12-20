@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linkeval"
+version = "0.2.0"
+description = "Performance evaluation of wireless and satellite links: analytical, numerical, Monte Carlo and asymptotic engines with automatic cross-validation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "linkeval contributors" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "mpmath>=1.3",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "xarray>=2024.1",
+    "h5netcdf>=1.3",
+    "h5py>=3.10",
+    "pandas>=2.1",
+    "typer>=0.12",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+gpu = ["cupy-cuda12x>=13"]
+jax = ["jax>=0.4"]
+dev = ["pytest>=8", "pytest-cov", "hypothesis>=6", "mypy>=1.10", "ruff>=0.5", "types-PyYAML"]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.25", "mkdocs-bibtex>=2.16"]
+
+[project.scripts]
+linkeval = "linkeval.cli:app"
+
+[project.entry-points."linkeval.plugins"]
+builtin = "linkeval.builtin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/linkeval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: long-running Monte Carlo tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/linkeval"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]

@@ -1,0 +1,20 @@
+# BPSK in Nakagami-m: diversity order equals m (slope check at high SNR).
+meta:
+  name: nakagami_m_sweep
+  extends: base.yaml
+channel:
+  fading: {model: nakagami, m: 1.0}
+metrics:
+  - {name: ber}
+  - {name: outage, rate: 1.0}
+  - {name: ergodic_capacity}
+engines:
+  asymptotic: {enabled: true, high_snr_from_db: 35}
+validation:
+  # m = 0.5 converges slowly to the high-SNR capacity line: gap 0.064 bit/s/Hz at 35 dB
+  capacity_atol: 0.1
+sweep:
+  mode: product
+  axes:
+    link.snr_db: {linspace: [0, 40, 9]}
+    channel.fading.m: [0.5, 1, 2, 4]

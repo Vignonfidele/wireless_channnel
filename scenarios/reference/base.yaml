@@ -1,0 +1,21 @@
+# Common defaults for the reference scenarios. Other files inherit with `extends`.
+meta:
+  name: base
+  seed: 20261220
+channel:
+  fading: {model: rayleigh}
+transceiver:
+  modulation: {model: bpsk}
+metrics:
+  - {name: ber}
+engines:
+  analytical: {enabled: true}
+  numerical: {enabled: true, method: auto, rtol: 1.0e-10}
+  montecarlo: {enabled: true, level: both, rel_ci: 0.05, min_events: 100, max_samples: 2000000, confidence: 0.99}
+  asymptotic: {enabled: true, high_snr_from_db: 30}
+validation:
+  rtol_analytical_numerical: 1.0e-6
+  strict: false
+output:
+  dir: results/{name}
+  formats: [csv, netcdf, latex]

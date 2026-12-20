@@ -1,0 +1,18 @@
+# Rice fading: no closed-form BER in the library, so the numerical engine is the reference.
+meta:
+  name: rice_k_sweep
+  extends: base.yaml
+channel:
+  fading: {model: rice, K: 0.0}
+transceiver:
+  modulation: {model: qpsk}
+metrics:
+  - {name: ser}
+  - {name: outage, threshold_db: 5}
+  - {name: ergodic_capacity}
+engines:
+  asymptotic: {enabled: true, high_snr_from_db: 40}
+sweep:
+  axes:
+    link.snr_db: {linspace: [0, 30, 7]}
+    channel.fading.K: [0, 1, 5, 10]
