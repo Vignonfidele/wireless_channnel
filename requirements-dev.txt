@@ -1,0 +1,11 @@
+# Development: tests, lint, type checking and docs.
+-r requirements.txt
+pytest>=8
+pytest-cov
+hypothesis>=6
+mypy>=1.10
+ruff>=0.5
+types-PyYAML
+mkdocs-material>=9.5
+mkdocstrings[python]>=0.25
+mkdocs-bibtex>=2.16

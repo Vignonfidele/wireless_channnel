@@ -23,8 +23,11 @@ compared automatically:
 
 ## Quick start
 
+Dependencies are declared in `pyproject.toml`; `requirements.txt` (runtime) and
+`requirements-dev.txt` (tests, lint, docs) mirror them for tools that expect those files.
+
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]"          # or: pip install -r requirements-dev.txt && pip install -e .
 linkeval list-plugins
 linkeval run scenarios/reference/nakagami_m_sweep.yaml --out results/nakagami
 pytest
